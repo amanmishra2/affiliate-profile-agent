@@ -13,7 +13,7 @@ The open question each week was which profile changes bring in more inquiries. A
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["Scrape live profiles"] --> B["Scrape weekly metrics"]
     B --> C["AI analysis of week-over-week changes (Gemini)"]
     H["Control group: unchanged"] -.-> C
@@ -29,7 +29,7 @@ flowchart LR
 3. **Analyze and propose.** Gemini compares this week's metrics with last week's and proposes edits for the profiles in the test group. The control group stays unchanged as the baseline.
 4. **Review.** A person reads the weekly report and the list of proposed edits.
 5. **Apply.** Only the approved edits go to the live profiles, again through Playwright.
-6. **Log.** Every applied experiment is written to a SQLite database that keeps profile state, experiments, changes, metrics and run history, so next week's analysis has the whole record.
+6. **Log.** Every applied experiment is logged, so next week's analysis has the whole record.
 
 ## Where people stay in the loop
 
